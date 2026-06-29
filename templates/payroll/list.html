@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">💰 급여 관리</h2>
+
+<div class="toolbar">
+    <form id="month-form" method="get" class="flex items-center gap-2">
+        <input type="month" name="month" value="{{ request.args.get('month', current_month) }}"
+               class="border border-gray-300 rounded px-2 py-1 text-sm"
+               onchange="changeMonthSubmit()">
+        <select name="is_confirmed" class="border border-gray-300 rounded px-2 py-1 text-sm">
+            <option value="">전체</option>
+            <option value="0" {% if request.args.get('is_confirmed') == '0' %}selected{% endif %}>미확정</option>
+            <option value="1" {% if request.args.get('is_confirmed') == '1' %}selected{% endif %}>확정</option>
+        </select>
+        <button type="submit" class="btn btn-outline btn-sm">검색</button>
+    </form>
+    <div class="flex-1"></div>
+    <button class="btn btn-success btn-sm" onclick="confirmPayroll()">✅ 급여 확정</button>
+</div>
+
+<!-- 합계 요약 -->
+{% if payrolls %}
+<div class="grid grid-cols-4 gap-4 mb-4">
+    <div class="summary-card">
+        <div class="card-label">대상 직원수</div>
+        <div class="card-value">{{ payrolls|length }}명</div>
+    </div>
+    <div class="summary-card">
+        <div class="card-label">시스템 계산 총액</div>
+        <div class="card-value">{{ "{:,}".format(total_calc) }}</div>
+    </div>
+    <div class="summary-card">
+        <div class="card-label">조정액 합계</div>
+        <div class="card-value">{{ "{:,}".format(total_adjust) }}</div>
+    </div>
+    <div class="summary-card">
+        <div class="card-label">최종 지급 총액</div>
+        <div class="card-value text-blue-600">{{ "{:,}".format(total_final) }}</div>
+    </div>
+</div>
+{% endif %}
+
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>급여ID</th>
+                <th>직원</th>
+                <th>고용형태</th>
+                <th>시스템 계산액</th>
+                <th>조정액</th>
+                <th>최종 지급액</th>
+                <th>이체일</th>
+                <th>확정</th>
+                <th>비고</th>
+                <th>관리</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in payrolls %}
+            <tr>
+                <td class="text-xs text-gray-500">{{ p.payroll_id }}</td>
+                <td class="font-medium">{{ p.staff_name or p.staff_id }}</td>
+                <td>
+                    <span class="px-2 py-0.5 rounded text-xs font-medium
+                        {% if p.employment_type == '프리랜서' %}bg-yellow-100 text-yellow-700
+                        {% elif p.employment_type == '외주' %}bg-purple-100 text-purple-700
+                        {% else %}bg-blue-100 text-blue-700{% endif %}">
+                        {{ p.employment_type or '-' }}
+                    </span>
+                </td>
+                <td class="text-right">{{ "{:,}".format(p.calc_amount) if p.calc_amount else '-' }}</td>
+                <td class="text-right {% if p.adjust_amount and p.adjust_amount < 0 %}text-red-500{% endif %}">
+                    {{ "{:,}".format(p.adjust_amount) if p.adjust_amount else '-' }}
+                </td>
+                <td class="text-right font-bold">{{ "{:,}".format(p.final_amount) if p.final_amount else '-' }}</td>
+                <td class="text-xs">{{ p.pay_date or '-' }}</td>
+                <td>
+                    {% if p.is_confirmed == 1 %}
+                    <span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-xs">확정</span>
+                    {% else %}
+                    <span class="px-2 py-0.5 bg-gray-100 text-gray-600 rounded text-xs">미확정</span>
+                    {% endif %}
+                </td>
+                <td class="text-xs">{{ p.memo or '-' }}</td>
+                <td>
+                    <a href="{{ url_for('payroll_detail', payroll_id=p.payroll_id) }}" class="btn btn-outline btn-sm">상세</a>
+                </td>
+            </tr>
+            {% endfor %}
+            {% if not payrolls %}
+            <tr><td colspan="10" class="text-center py-8 text-gray-400">
+                급여 데이터가 없습니다. [급여 확정] 버튼으로 자동 생성됩니다.
+            </td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+function confirmPayroll() {
+    const monthInput = document.querySelector('input[type="month"]');
+    if (!confirm(`${monthInput.value} 급여를 확정하시겠습니까?\n(확정 시 스냅샷이 저장됩니다)`)) return;
+
+    fetch(`{{ url_for('payroll_confirm') }}?month=${monthInput.value}`, {
+        method: 'POST',
+    })
+    .then(r => r.json())
+    .then(data => {
+        alert(data.message);
+        location.reload();
+    });
+}
+</script>
+{% endblock %}

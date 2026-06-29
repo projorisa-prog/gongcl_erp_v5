@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">📊 대시보드</h2>
+
+<!-- 월별 손익 요약 카드 -->
+<div class="grid grid-cols-4 gap-4 mb-6">
+    <div class="summary-card">
+        <div class="card-label">📈 예상 매출</div>
+        <div class="card-value text-blue-600">{{ "{:,}".format(expected_revenue) }}원</div>
+        <div class="progress-bar mt-2">
+            {% set revenue_pct = (actual_revenue / expected_revenue * 100) if expected_revenue > 0 else 0 %}
+            <div class="fill green" style="width: {{ min(revenue_pct, 100) }}%"></div>
+        </div>
+        <div class="text-xs text-gray-500 mt-1">목표 대비 {{ "%.1f"|format(revenue_pct) }}% 달성</div>
+    </div>
+
+    <div class="summary-card">
+        <div class="card-label">✅ 실제 누적 매출</div>
+        <div class="card-value text-green-600">{{ "{:,}".format(actual_revenue) }}원</div>
+        <div class="text-xs text-gray-500 mt-2">확정 청구금액 합산</div>
+    </div>
+
+    <div class="summary-card">
+        <div class="card-label">🎯 목표 지급 총액</div>
+        <div class="card-value">{{ "{:,}".format(target_pay_total) }}원</div>
+        <div class="text-xs text-gray-500 mt-2">직원 목표지급액 합산</div>
+    </div>
+
+    <div class="summary-card">
+        <div class="card-label">💸 실제 누적 지급</div>
+        <div class="card-value text-orange-600">{{ "{:,}".format(actual_pay) }}원</div>
+        <div class="progress-bar mt-2">
+            {% set pay_pct = (actual_pay / target_pay_total * 100) if target_pay_total > 0 else 0 %}
+            <div class="fill {{ 'red' if pay_pct >= 100 else 'yellow' if pay_pct >= 90 else 'green' }}"
+                 style="width: {{ min(pay_pct, 100) }}%"></div>
+        </div>
+        <div class="text-xs text-gray-500 mt-1">목표 대비 {{ "%.1f"|format(pay_pct) }}% 사용</div>
+    </div>
+</div>
+
+<!-- 예상 이익 -->
+<div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+    <div class="flex items-center gap-4">
+        <span class="text-sm text-blue-700">💰 당월 예상 이익:</span>
+        <span class="text-xl font-bold {% if expected_profit >= 0 %}text-green-600{% else %}text-red-600{% endif %}">
+            {{ "{:,}".format(expected_profit) }}원
+        </span>
+        <span class="text-xs text-gray-500">(예상매출 - 누적지급)</span>
+    </div>
+</div>
+
+<div class="grid grid-cols-2 gap-6">
+    <!-- 일정 및 출근 기록 (직원별 그룹화 + 날짜 이동) -->
+    <div id="dashboard-schedules-section">
+        <!-- 날짜 헤더 -->
+        <div class="flex items-center justify-between mb-3">
+            <a href="{{ url_for('dashboard', date=prev_date) }}" class="btn btn-outline btn-sm">◀ 전날</a>
+            <div class="text-center">
+                <h3 class="text-lg font-bold">
+                    {% if is_today %}📅 오늘 일정{% else %}📅 일정{% endif %} ({{ view_date }})
+                </h3>
+                <div class="text-xs text-gray-500 mt-1">
+                    출근: {{ recorded_count }}/{{ total_schedules }}건
+                </div>
+            </div>
+            <a href="{{ url_for('dashboard', date=next_date) }}" class="btn btn-outline btn-sm">다음날 ▶</a>
+        </div>
+
+        <!-- 전체 출근기록 버튼 (날짜 옆) -->
+        <div class="mb-3">
+            {% if total_schedules > 0 and recorded_count < total_schedules %}
+            <button class="btn btn-success btn-sm"
+                    hx-post="{{ url_for('quick_attendance_all', view_date=view_date) }}"
+                    hx-target="#dashboard-schedules-section"
+                    hx-swap="outerHTML"
+                    hx-indicator=".htmx-indicator">
+                ✅ 전체 출근기록 ({{ total_schedules - recorded_count }}건 미처리)
+            </button>
+            <span class="htmx-indicator text-sm text-gray-400 ml-2">처리 중...</span>
+            {% elif total_schedules > 0 %}
+            <span class="text-sm text-green-600 font-medium">✅ {{ view_date }} 전체 출근 완료</span>
+            {% else %}
+            <span class="text-sm text-gray-400">{{ view_date }} 일정 없음</span>
+            {% endif %}
+        </div>
+
+        <!-- 직원별 그룹화 테이블 -->
+        <div class="table-container" style="max-height: 450px;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width:120px">직원</th>
+                        <th>거래처</th>
+                        <th style="width:70px">상태</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for grp in staff_group_list %}
+                    {% for s in grp.schedules %}
+                    <tr>
+                        {% if loop.index0 == 0 %}
+                        <td rowspan="{{ grp.schedules|length }}" class="font-bold align-top border-b border-gray-300"
+                            style="background-color: #f9fafb;">
+                            <div>{{ grp.staff_name }}</div>
+                            <div class="text-xs text-gray-400 mt-1">{{ grp.schedules|length }}건</div>
+                        </td>
+                        {% endif %}
+                        <td>
+                            <span class="text-sm">{{ s.client_name or s.client_id or '-' }}</span>
+                        </td>
+                        <td>
+                            {% if s.attendance_status %}
+                            <span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-xs">출근</span>
+                            {% else %}
+                            <button class="btn btn-outline btn-sm text-xs"
+                                    hx-post="{{ url_for('quick_attendance', schedule_id=s.schedule_id) }}"
+                                    hx-target="#dashboard-schedules-section"
+                                    hx-swap="outerHTML">
+                                기록
+                            </button>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% endfor %}
+                    {% if not staff_group_list %}
+                    <tr><td colspan="3" class="text-center py-8 text-gray-400">해당 날짜에 일정이 없습니다</td></tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 직원별 지급 통제창 -->
+    <div id="dashboard-payroll">
+        <h3 class="text-lg font-bold mb-3">👥 직원별 지급 통제창</h3>
+        <div class="table-container" style="max-height: 400px;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>직원</th>
+                        <th>고용형태</th>
+                        <th>목표지급액</th>
+                        <th>누적지급액</th>
+                        <th>사용률</th>
+                        <th>상태</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sp in staff_payroll %}
+                    {% set pct = (sp.cumulative / sp.target * 100) if sp.target > 0 else 0 %}
+                    <tr class="{% if pct >= 100 %}warning-red{% elif pct >= 90 %}warning-yellow{% endif %}">
+                        <td class="font-medium">{{ sp.staff_name }}</td>
+                        <td class="text-xs">{{ sp.employment_type }}</td>
+                        <td class="text-right">{{ "{:,}".format(sp.target) }}</td>
+                        <td class="text-right">{{ "{:,}".format(sp.cumulative) }}</td>
+                        <td>
+                            <div class="progress-bar w-20">
+                                <div class="fill {{ 'red' if pct >= 100 else 'yellow' if pct >= 90 else 'green' }}"
+                                     style="width: {{ min(pct, 100) }}%"></div>
+                            </div>
+                            <span class="text-xs ml-1">{{ "%.1f"|format(pct) }}%</span>
+                        </td>
+                        <td>
+                            {% if pct >= 100 %}
+                            <span class="text-xs text-red-600 font-bold">⚠️ 초과</span>
+                            {% elif pct >= 90 %}
+                            <span class="text-xs text-yellow-600 font-bold">⚠️ 경고</span>
+                            {% else %}
+                            <span class="text-xs text-green-600">정상</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% if not staff_payroll %}
+                    <tr><td colspan="6" class="text-center py-8 text-gray-400">데이터가 없습니다</td></tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

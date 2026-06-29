@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">🧾 경비내역</h2>
+
+<div class="toolbar">
+    <form id="month-form" method="get" class="flex items-center gap-2">
+        <input type="month" name="month" value="{{ request.args.get('month', current_month) }}"
+               class="border border-gray-300 rounded px-2 py-1 text-sm"
+               onchange="changeMonthSubmit()">
+        <select name="account_subject" class="border border-gray-300 rounded px-2 py-1 text-sm">
+            <option value="">전체 계정과목</option>
+            <option value="소모품비">소모품비</option>
+            <option value="여비교통비">여비교통비</option>
+            <option value="복리후생비">복리후생비</option>
+            <option value="외주용역비">외주용역비</option>
+            <option value="수수료">수수료</option>
+            <option value="차량유지비">차량유지비</option>
+            <option value="통신비">통신비</option>
+        </select>
+        <select name="burden_type" class="border border-gray-300 rounded px-2 py-1 text-sm">
+            <option value="">전체 부담</option>
+            <option value="거래처청구">거래처청구</option>
+            <option value="회사부담">회사부담</option>
+            <option value="부가세포함">부가세포함</option>
+        </select>
+        <button type="submit" class="btn btn-outline btn-sm">검색</button>
+    </form>
+    <div class="flex-1"></div>
+    <button class="btn btn-primary btn-sm" hx-get="{{ url_for('expense_form') }}" hx-target="#modal-container">+ 추가</button>
+    <button class="btn btn-danger btn-sm" onclick="deleteSelected('{{ url_for('expenses_delete') }}')">선택 삭제</button>
+</div>
+
+<!-- 계정과목별 합계 -->
+{% if subject_totals %}
+<div class="grid grid-cols-4 gap-4 mb-4">
+    {% for subj, amount in subject_totals.items() %}
+    <div class="summary-card">
+        <div class="card-label">{{ subj }}</div>
+        <div class="card-value">{{ "{:,}".format(amount) }}원</div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th><input type="checkbox" onclick="toggleAllCheckboxes(this)"></th>
+                <th>ID</th>
+                <th>지출일</th>
+                <th>거래처</th>
+                <th>직원</th>
+                <th>지출내역</th>
+                <th>금액</th>
+                <th>부담주체</th>
+                <th>지급수단</th>
+                <th>계정과목</th>
+                <th>연결계좌</th>
+                <th>제출</th>
+                <th>관리</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in expenses %}
+            <tr>
+                <td><input type="checkbox" class="row-checkbox" value="{{ e.expense_id }}"></td>
+                <td class="text-xs text-gray-500">{{ e.expense_id }}</td>
+                <td>{{ e.expense_date }}</td>
+                <td class="font-medium">{{ e.client_name or e.client_id or '-' }}</td>
+                <td>{{ e.staff_name or e.staff_id or '-' }}</td>
+                <td class="text-sm">{{ e.description or '-' }}</td>
+                <td class="text-right font-medium">{{ "{:,}".format(e.amount) if e.amount else '-' }}</td>
+                <td class="text-xs">{{ e.burden_type or '-' }}</td>
+                <td class="text-xs">{{ e.payment_method or '-' }}</td>
+                <td class="text-xs">{{ e.account_subject or '-' }}</td>
+                <td class="text-xs">{{ e.linked_account or '-' }}</td>
+                <td>
+                    {% if e.is_submitted == 1 %}
+                    <span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-xs">완료</span>
+                    {% else %}
+                    <span class="px-2 py-0.5 bg-yellow-100 text-yellow-700 rounded text-xs">미제출</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <button class="btn btn-outline btn-sm"
+                            hx-get="{{ url_for('expense_form', expense_id=e.expense_id) }}"
+                            hx-target="#modal-container">수정</button>
+                </td>
+            </tr>
+            {% endfor %}
+            {% if not expenses %}
+            <tr><td colspan="13" class="text-center py-8 text-gray-400">데이터가 없습니다</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

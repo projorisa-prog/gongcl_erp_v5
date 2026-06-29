@@ -1,0 +1,99 @@
+{% extends "modal.html" %}
+{% block modal_body %}
+{% set wide = true %}
+<form hx-post="{{ url_for('expense_form', expense_id=expense.expense_id if expense else '') }}"
+      hx-target="#modal-container" class="space-y-4" enctype="multipart/form-data">
+
+    <input type="hidden" name="expense_id" value="{{ expense.expense_id if expense else '' }}">
+
+    <div class="grid grid-cols-2 gap-4">
+        <div class="form-group">
+            <label>지출일 *</label>
+            <input type="date" name="expense_date" value="{{ expense.expense_date if expense else today }}" required>
+        </div>
+        <div class="form-group">
+            <label>거래처</label>
+            <select name="client_id">
+                <option value="">선택</option>
+                {% for c in client_list %}
+                <option value="{{ c.client_id }}" {% if expense and expense.client_id == c.client_id %}selected{% endif %}>
+                    {{ c.client_name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>직원</label>
+            <select name="staff_id">
+                <option value="">선택</option>
+                {% for s in staff_list %}
+                <option value="{{ s.staff_id }}" {% if expense and expense.staff_id == s.staff_id %}selected{% endif %}>
+                    {{ s.staff_name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>지출 내역 *</label>
+            <input type="text" name="description" value="{{ expense.description if expense else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label>금액 *</label>
+            <input type="number" name="amount" value="{{ expense.amount if expense else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label>부담 주체</label>
+            <select name="burden_type">
+                <option value="거래처청구" {% if expense and expense.burden_type == '거래처청구' %}selected{% endif %}>거래처청구</option>
+                <option value="회사부담" {% if expense and expense.burden_type == '회사부담' %}selected{% endif %}>회사부담</option>
+                <option value="부가세포함" {% if expense and expense.burden_type == '부가세포함' %}selected{% endif %}>부가세포함</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>지급수단</label>
+            <select name="payment_method">
+                <option value="">선택</option>
+                <option value="회사카드" {% if expense and expense.payment_method == '회사카드' %}selected{% endif %}>회사카드</option>
+                <option value="개인카드" {% if expense and expense.payment_method == '개인카드' %}selected{% endif %}>개인카드</option>
+                <option value="현금" {% if expense and expense.payment_method == '현금' %}selected{% endif %}>현금</option>
+                <option value="계좌이체" {% if expense and expense.payment_method == '계좌이체' %}selected{% endif %}>계좌이체</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>계정과목</label>
+            <select name="account_subject">
+                <option value="">선택</option>
+                <option value="소모품비" {% if expense and expense.account_subject == '소모품비' %}selected{% endif %}>소모품비</option>
+                <option value="여비교통비" {% if expense and expense.account_subject == '여비교통비' %}selected{% endif %}>여비교통비</option>
+                <option value="복리후생비" {% if expense and expense.account_subject == '복리후생비' %}selected{% endif %}>복리후생비</option>
+                <option value="외주용역비" {% if expense and expense.account_subject == '외주용역비' %}selected{% endif %}>외주용역비</option>
+                <option value="수수료" {% if expense and expense.account_subject == '수수료' %}selected{% endif %}>수수료</option>
+                <option value="차량유지비" {% if expense and expense.account_subject == '차량유지비' %}selected{% endif %}>차량유지비</option>
+                <option value="통신비" {% if expense and expense.account_subject == '통신비' %}selected{% endif %}>통신비</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>연결 계좌·카드 별칭</label>
+            <input type="text" name="linked_account" value="{{ expense.linked_account if expense else '' }}"
+                   placeholder="예: 국민카드-1234">
+        </div>
+        <div class="form-group">
+            <label>회계 제출 월</label>
+            <input type="month" name="submit_month" value="{{ expense.submit_month if expense else current_month }}">
+        </div>
+        <div class="form-group col-span-2">
+            <label>영수증 사진</label>
+            <input type="file" name="receipt_image" accept="image/*">
+        </div>
+        <div class="form-group col-span-2">
+            <label>비고</label>
+            <textarea name="memo" rows="2" class="w-full border border-gray-300 rounded px-3 py-2 text-sm">{{ expense.memo if expense else '' }}</textarea>
+        </div>
+    </div>
+
+    <div class="flex justify-end gap-2 pt-4 border-t">
+        <button type="button" class="btn btn-secondary" onclick="closeModal()">취소</button>
+        <button type="submit" class="btn btn-primary">저장</button>
+    </div>
+</form>
+{% endblock %}

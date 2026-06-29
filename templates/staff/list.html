@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">👥 직원 관리</h2>
+
+<div class="toolbar">
+    <form id="month-form" method="get" class="flex items-center gap-2">
+        <select name="employment_type" class="border border-gray-300 rounded px-2 py-1 text-sm">
+            <option value="">전체</option>
+            <option value="직원" {% if request.args.get('employment_type') == '직원' %}selected{% endif %}>직원</option>
+            <option value="프리랜서" {% if request.args.get('employment_type') == '프리랜서' %}selected{% endif %}>프리랜서</option>
+            <option value="외주" {% if request.args.get('employment_type') == '외주' %}selected{% endif %}>외주</option>
+        </select>
+        <input type="text" name="search" value="{{ request.args.get('search', '') }}" placeholder="직원명 검색"
+               class="border border-gray-300 rounded px-2 py-1 text-sm w-48">
+        <button type="submit" class="btn btn-outline btn-sm">검색</button>
+    </form>
+    <div class="flex-1"></div>
+    <button class="btn btn-primary btn-sm" hx-get="{{ url_for('staff_form') }}" hx-target="#modal-container">+ 추가</button>
+    <button class="btn btn-danger btn-sm" onclick="deleteSelected('{{ url_for('staff_delete') }}')">선택 삭제</button>
+</div>
+
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th><input type="checkbox" onclick="toggleAllCheckboxes(this)"></th>
+                <th>ID</th>
+                <th>직원명</th>
+                <th>고용형태</th>
+                <th>주민등록번호</th>
+                <th>은행명</th>
+                <th>계좌번호</th>
+                <th>채용일</th>
+                <th>퇴사일</th>
+                <th>목표지급액</th>
+                <th>관리</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in staff %}
+            <tr class="{% if s.separation_date %}opacity-50{% endif %}">
+                <td><input type="checkbox" class="row-checkbox" value="{{ s.staff_id }}"></td>
+                <td class="text-xs text-gray-500">{{ s.staff_id }}</td>
+                <td class="font-medium">{{ s.staff_name }}</td>
+                <td>
+                    <span class="px-2 py-0.5 rounded text-xs font-medium
+                        {% if s.employment_type == '직원' %}bg-blue-100 text-blue-700
+                        {% elif s.employment_type == '프리랜서' %}bg-yellow-100 text-yellow-700
+                        {% elif s.employment_type == '외주' %}bg-purple-100 text-purple-700
+                        {% else %}bg-gray-100 text-gray-700{% endif %}">
+                        {{ s.employment_type or '-' }}
+                    </span>
+                </td>
+                <td class="text-xs">{{ '●●●●●●-●●●●●●●' if s.resident_number else '-' }}</td>
+                <td>{{ s.bank_name or '-' }}</td>
+                <td class="text-xs">{{ s.account_number or '-' }}</td>
+                <td class="text-xs">{{ s.hiring_date or '-' }}</td>
+                <td class="text-xs">{{ s.separation_date or '-' }}</td>
+                <td class="text-right">{{ s.target_monthly_pay | int | comma if s.target_monthly_pay else '-' }}</td>
+                <td>
+                    <button class="btn btn-outline btn-sm"
+                            hx-get="{{ url_for('staff_form', staff_id=s.staff_id) }}"
+                            hx-target="#modal-container">수정</button>
+                </td>
+            </tr>
+            {% endfor %}
+            {% if not staff %}
+            <tr><td colspan="11" class="text-center py-8 text-gray-400">데이터가 없습니다</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

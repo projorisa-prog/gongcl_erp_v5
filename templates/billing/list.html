@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">📋 청구 관리</h2>
+
+<div class="toolbar">
+    <form id="month-form" method="get" class="flex items-center gap-2">
+        <input type="month" name="month" value="{{ request.args.get('month', current_month) }}"
+               class="border border-gray-300 rounded px-2 py-1 text-sm"
+               onchange="changeMonthSubmit()">
+        <select name="is_confirmed" class="border border-gray-300 rounded px-2 py-1 text-sm">
+            <option value="">전체</option>
+            <option value="0" {% if request.args.get('is_confirmed') == '0' %}selected{% endif %}>미확정</option>
+            <option value="1" {% if request.args.get('is_confirmed') == '1' %}selected{% endif %}>확정</option>
+        </select>
+        <button type="submit" class="btn btn-outline btn-sm">검색</button>
+    </form>
+    <div class="flex-1"></div>
+    <button class="btn btn-success btn-sm" onclick="confirmBilling()">✅ 청구 확정</button>
+</div>
+
+<!-- 청구 합계 요약 -->
+{% if billings %}
+<div class="grid grid-cols-4 gap-4 mb-4">
+    <div class="summary-card">
+        <div class="card-label">총 청구 건수</div>
+        <div class="card-value">{{ billings|length }}건</div>
+    </div>
+    <div class="summary-card">
+        <div class="card-label">기본 청구 합계</div>
+        <div class="card-value">{{ "{:,}".format(total_base) }}</div>
+    </div>
+    <div class="summary-card">
+        <div class="card-label">경비 합계</div>
+        <div class="card-value">{{ "{:,}".format(total_expense) }}</div>
+    </div>
+    <div class="summary-card">
+        <div class="card-label">총 청구 금액 (부가세 포함)</div>
+        <div class="card-value text-blue-600">{{ "{:,}".format(total_all) }}</div>
+    </div>
+</div>
+{% endif %}
+
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>청구ID</th>
+                <th>거래처</th>
+                <th>계약유형</th>
+                <th>기본청구금액</th>
+                <th>경비합계</th>
+                <th>부가세</th>
+                <th>총액</th>
+                <th>확정</th>
+                <th>세금계산서</th>
+                <th>비고</th>
+                <th>관리</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in billings %}
+            <tr>
+                <td class="text-xs text-gray-500">{{ b.billing_id }}</td>
+                <td class="font-medium">{{ b.client_name or b.client_id }}</td>
+                <td class="text-xs">{{ b.contract_type or '-' }}</td>
+                <td class="text-right">{{ "{:,}".format(b.base_amount) if b.base_amount else '-' }}</td>
+                <td class="text-right">{{ "{:,}".format(b.expense_amount) if b.expense_amount else '-' }}</td>
+                <td class="text-right">{{ "{:,}".format(b.vat_amount) if b.vat_amount else '-' }}</td>
+                <td class="text-right font-bold">{{ "{:,}".format(b.total_amount) if b.total_amount else '-' }}</td>
+                <td>
+                    {% if b.is_confirmed == 1 %}
+                    <span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-xs">확정</span>
+                    {% else %}
+                    <span class="px-2 py-0.5 bg-gray-100 text-gray-600 rounded text-xs">미확정</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if b.is_tax_invoiced == 1 %}
+                    <span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded text-xs">발행</span>
+                    {% else %}
+                    <span class="px-2 py-0.5 bg-gray-100 text-gray-500 rounded text-xs">미발행</span>
+                    {% endif %}
+                </td>
+                <td class="text-xs">{{ b.memo or '-' }}</td>
+                <td>
+                    <a href="{{ url_for('billing_detail', billing_id=b.billing_id) }}" class="btn btn-outline btn-sm">상세</a>
+                </td>
+            </tr>
+            {% endfor %}
+            {% if not billings %}
+            <tr><td colspan="11" class="text-center py-8 text-gray-400">
+                청구 데이터가 없습니다. [청구 확정] 버튼으로 자동 생성됩니다.
+            </td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+function confirmBilling() {
+    const monthInput = document.querySelector('input[type="month"]');
+    if (!confirm(`${monthInput.value} 청구를 확정하시겠습니까?\n(확정 시 스냅샷이 저장됩니다)`)) return;
+
+    fetch(`{{ url_for('billing_confirm') }}?month=${monthInput.value}`, {
+        method: 'POST',
+    })
+    .then(r => r.json())
+    .then(data => {
+        alert(data.message);
+        location.reload();
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,402 @@
+DB 초기화 완료: D:\gongcl_erp_v5\data\공간클리닉.db
+APScheduler 시작: 매월 말일 23:50에 스케줄 자동생성
+ * Serving Flask app 'app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://172.30.1.49:5001
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 114-499-293
+ * Detected change in 'D:\\gongcl_erp_v5\\app.py', reloading
+DB 초기화 완료: D:\gongcl_erp_v5\data\공간클리닉.db
+APScheduler 시작: 매월 말일 23:50에 스케줄 자동생성
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 114-499-293
+ * Detected change in 'D:\\gongcl_erp_v5\\app.py', reloading
+DB 초기화 완료: D:\gongcl_erp_v5\data\공간클리닉.db
+APScheduler 시작: 매월 말일 23:50에 스케줄 자동생성
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 114-499-293
+ * Detected change in 'D:\\gongcl_erp_v5\\app.py', reloading
+DB 초기화 완료: D:\gongcl_erp_v5\data\공간클리닉.db
+APScheduler 시작: 매월 말일 23:50에 스케줄 자동생성
+ * Restarting with stat
+  File "D:\gongcl_erp_v5\app.py", line 158
+    staff_payroll = [dict(r) for r in db.execute("""
+                    ^
+SyntaxError: '[' was never closed
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 867, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 852, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\gongcl_erp_v5\app.py", line 132, in dashboard
+    return render_template('dashboard.html',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\templating.py", line 152, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\templating.py", line 133, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "D:\gongcl_erp_v5\templates\dashboard.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "D:\gongcl_erp_v5\templates\base.html", line 78, in top-level template code
+    {% block content %}{% endblock %}
+  File "D:\gongcl_erp_v5\templates\dashboard.html", line 12, in block 'content'
+    <div class="fill green" style="width: {{ min(revenue_pct, 100) }}%"></div>
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\jinja2\utils.py", line 92, in from_obj
+    if hasattr(obj, "jinja_pass_arg"):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'min' is undefined
+127.0.0.1 - - [28/Jun/2026 16:32:14] "GET / HTTP/1.1" 500 -
+Traceback (most recent call last):
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 1478, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 1458, in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 1455, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 869, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 867, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 852, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\gongcl_erp_v5\app.py", line 132, in dashboard
+    return render_template('dashboard.html',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\templating.py", line 152, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\templating.py", line 133, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "D:\gongcl_erp_v5\templates\dashboard.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "D:\gongcl_erp_v5\templates\base.html", line 78, in top-level template code
+    {% block content %}{% endblock %}
+  File "D:\gongcl_erp_v5\templates\dashboard.html", line 12, in block 'content'
+    <div class="fill green" style="width: {{ min(revenue_pct, 100) }}%"></div>
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\jinja2\utils.py", line 92, in from_obj
+    if hasattr(obj, "jinja_pass_arg"):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'min' is undefined
+127.0.0.1 - - [28/Jun/2026 16:32:25] "GET / HTTP/1.1" 500 -
+Traceback (most recent call last):
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 1478, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 1458, in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 1455, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 869, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 867, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py", line 852, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\gongcl_erp_v5\app.py", line 132, in dashboard
+    return render_template('dashboard.html',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\templating.py", line 152, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\templating.py", line 133, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "D:\gongcl_erp_v5\templates\dashboard.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "D:\gongcl_erp_v5\templates\base.html", line 78, in top-level template code
+    {% block content %}{% endblock %}
+  File "D:\gongcl_erp_v5\templates\dashboard.html", line 12, in block 'content'
+    <div class="fill green" style="width: {{ min(revenue_pct, 100) }}%"></div>
+  File "C:\Users\gongc\AppData\Local\Programs\Python\Python312\Lib\site-packages\jinja2\utils.py", line 92, in from_obj
+    if hasattr(obj, "jinja_pass_arg"):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'min' is undefined
+ * Detected change in 'D:\\gongcl_erp_v5\\app.py', reloading
+DB 초기화 완료: D:\gongcl_erp_v5\data\공간클리닉.db
+APScheduler 시작: 매월 말일 23:50에 스케줄 자동생성
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 114-499-293
+127.0.0.1 - - [28/Jun/2026 16:33:17] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:26] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:26] "GET /clients HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:26] "GET /clients/form HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:26] "GET /staff HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:27] "GET /staff/form HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:27] "GET /schedules HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:27] "GET /schedules/form HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:28] "GET /attendance HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:28] "GET /attendance/form HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:28] "GET /billing HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:28] "GET /payroll HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:29] "GET /expenses HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:29] "GET /expenses/form HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:29] "GET /holidays HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:29] "GET /holidays/form HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:30] "GET /freelancer HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:30] "GET /submission HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:30] "GET /contract-history/amount HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:30] "GET /contract-history/amount/form HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:31] "GET /contract-history/schedule HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:31] "GET /contract-history/schedule/form HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:31] "GET /contract-history/staff HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:33:32] "GET /contract-history/staff/form HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:35:51] "POST /billing/confirm?month=2026-06 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:35:52] "POST /payroll/confirm?month=2026-06 HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 16:35:52] "POST /freelancer/generate?month=2026-06 HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 16:59:35] "GET / HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 16:59:35] "GET /static/js/app.js HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 16:59:35] "GET /static/css/style.css HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 16:59:36] "GET /favicon.ico HTTP/1.1" 404 -
+172.30.1.49 - - [28/Jun/2026 16:59:42] "GET /clients HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 16:59:42] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 16:59:42] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 16:59:51] "GET /schedules HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 16:59:51] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 16:59:51] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 16:59:56] "GET /attendance HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 16:59:56] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 16:59:56] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 16:59:58] "GET /billing HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 16:59:58] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 16:59:58] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 16:59:59] "GET /payroll HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 16:59:59] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 16:59:59] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:00:00] "GET /expenses HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:00:00] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:00:00] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:00:01] "GET /freelancer HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:00:01] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:00:01] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:00:02] "GET /submission HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:00:02] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:00:02] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:00:04] "GET /staff HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:00:04] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:00:04] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:00:04] "GET /holidays HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:00:04] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:00:04] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:00:06] "GET /contract-history/amount HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:00:06] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:00:06] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:00:10] "GET / HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:00:10] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:00:10] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:00:16] "GET /clients HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:00:16] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:00:16] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:10:33] "GET /staff HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:10:33] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:10:33] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:10:35] "GET /staff/form HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:11:06] "POST /staff/form/ HTTP/1.1" 404 -
+172.30.1.49 - - [28/Jun/2026 17:11:08] "POST /staff/form/ HTTP/1.1" 404 -
+172.30.1.49 - - [28/Jun/2026 17:11:10] "POST /staff/form/ HTTP/1.1" 404 -
+172.30.1.49 - - [28/Jun/2026 17:11:10] "POST /staff/form/ HTTP/1.1" 404 -
+172.30.1.49 - - [28/Jun/2026 17:11:11] "POST /staff/form/ HTTP/1.1" 404 -
+172.30.1.49 - - [28/Jun/2026 17:11:11] "POST /staff/form/ HTTP/1.1" 404 -
+172.30.1.49 - - [28/Jun/2026 17:11:11] "POST /staff/form/ HTTP/1.1" 404 -
+172.30.1.49 - - [28/Jun/2026 17:11:11] "POST /staff/form/ HTTP/1.1" 404 -
+172.30.1.49 - - [28/Jun/2026 17:11:13] "POST /staff/form/ HTTP/1.1" 404 -
+172.30.1.49 - - [28/Jun/2026 17:11:21] "GET /staff/form HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:11:41] "POST /staff/form/ HTTP/1.1" 404 -
+172.30.1.49 - - [28/Jun/2026 17:11:42] "POST /staff/form/ HTTP/1.1" 404 -
+172.30.1.49 - - [28/Jun/2026 17:11:43] "POST /staff/form/ HTTP/1.1" 404 -
+172.30.1.49 - - [28/Jun/2026 17:11:43] "POST /staff/form/ HTTP/1.1" 404 -
+172.30.1.49 - - [28/Jun/2026 17:11:43] "POST /staff/form/ HTTP/1.1" 404 -
+172.30.1.49 - - [28/Jun/2026 17:11:43] "POST /staff/form/ HTTP/1.1" 404 -
+172.30.1.49 - - [28/Jun/2026 17:11:43] "POST /staff/form/ HTTP/1.1" 404 -
+172.30.1.49 - - [28/Jun/2026 17:11:44] "POST /staff/form/ HTTP/1.1" 404 -
+172.30.1.49 - - [28/Jun/2026 17:11:44] "POST /staff/form/ HTTP/1.1" 404 -
+172.30.1.49 - - [28/Jun/2026 17:15:22] "GET /clients HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:15:22] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:15:22] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:15:31] "GET /clients HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:15:31] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:15:31] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:15:59] "GET /clients HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:15:59] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:15:59] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:16:07] "GET /clients HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:16:07] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:16:07] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:16:09] "GET /clients HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:16:09] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:16:09] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:16:12] "GET /clients HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:16:12] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:16:12] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:16:14] "GET /clients HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:16:14] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:16:14] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:16:30] "GET /staff HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:16:30] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:16:30] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:16:37] "GET /clients HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:16:37] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:16:37] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:16:59] "GET /schedules HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:16:59] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:16:59] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:17:25] "POST /schedules/generate?year=2026&month=6 HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:17:27] "GET /schedules HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:17:27] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:17:27] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:17:39] "GET / HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:17:39] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:17:39] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:18:18] "GET /staff HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:18:18] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:18:18] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:18:27] "GET /staff/form/E2 HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:18:34] "GET /clients HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:18:34] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:18:34] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:18:37] "GET /clients/form/V37 HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:18:51] "GET /clients/form/V37 HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:19:26] "GET /schedules HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:19:26] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:19:26] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:19:28] "GET /clients HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:19:28] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:19:28] "GET /static/js/app.js HTTP/1.1" 304 -
+ * Detected change in 'D:\\gongcl_erp_v5\\app.py', reloading
+DB 초기화 완료: D:\gongcl_erp_v5\data\공간클리닉.db
+APScheduler 시작: 매월 말일 23:50에 스케줄 자동생성
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 114-499-293
+172.30.1.49 - - [28/Jun/2026 17:26:28] "GET /clients HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:26:28] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:26:28] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:26:33] "GET /clients?client_type=클린원&search= HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:26:33] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:26:33] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:26:42] "GET /clients?client_type=바로&search= HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:26:42] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:26:42] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:26:55] "GET / HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:26:55] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:26:55] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:27:45] "GET /billing HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:27:45] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:27:45] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:27:48] "GET /attendance HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:27:48] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:27:48] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:27:52] "GET /schedules HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:27:52] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:27:52] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:00] "GET /clients HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:28:00] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:01] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:06] "GET /staff HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:28:06] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:06] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:07] "GET /holidays HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:28:07] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:07] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:09] "GET /contract-history/amount HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:28:09] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:09] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:21] "GET /contract-history/schedule HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:28:21] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:21] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:22] "GET /contract-history/staff HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:28:22] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:22] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:25] "GET /submission HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:28:25] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:25] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:30] "GET /freelancer HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:28:30] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:30] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:35] "GET /expenses HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:28:35] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:35] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:36] "GET /payroll HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:28:36] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:36] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:39] "GET /billing HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:28:39] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:39] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:40] "GET /attendance HTTP/1.1" 200 -
+172.30.1.49 - - [28/Jun/2026 17:28:40] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [28/Jun/2026 17:28:40] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [29/Jun/2026 12:07:57] "GET / HTTP/1.1" 200 -
+172.30.1.49 - - [29/Jun/2026 12:07:57] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [29/Jun/2026 12:07:57] "GET /static/js/app.js HTTP/1.1" 304 -
+127.0.0.1 - - [29/Jun/2026 12:26:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:09] "GET /clients HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:10] "GET /clients/form HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:10] "GET /staff HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:10] "GET /staff/form HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:11] "GET /schedules HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:11] "GET /schedules/form HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:11] "GET /attendance HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:11] "GET /attendance/form HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:12] "GET /billing HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:12] "GET /payroll HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:12] "GET /expenses HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:13] "GET /expenses/form HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:13] "GET /holidays HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:13] "GET /holidays/form HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:13] "GET /freelancer HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:14] "GET /submission HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:14] "GET /contract-history/amount HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:14] "GET /contract-history/amount/form HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:15] "GET /contract-history/schedule HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:15] "GET /contract-history/schedule/form HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:15] "GET /contract-history/staff HTTP/1.1" 200 -
+127.0.0.1 - - [29/Jun/2026 12:26:15] "GET /contract-history/staff/form HTTP/1.1" 200 -
+172.30.1.49 - - [29/Jun/2026 12:27:12] "GET / HTTP/1.1" 200 -
+172.30.1.49 - - [29/Jun/2026 12:27:12] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [29/Jun/2026 12:27:12] "GET /static/js/app.js HTTP/1.1" 304 -
+172.30.1.49 - - [29/Jun/2026 12:27:14] "GET / HTTP/1.1" 200 -
+172.30.1.49 - - [29/Jun/2026 12:27:14] "GET /static/css/style.css HTTP/1.1" 304 -
+172.30.1.49 - - [29/Jun/2026 12:27:14] "GET /static/js/app.js HTTP/1.1" 304 -
+ * Detected change in 'D:\\gongcl_erp_v5\\app.py', reloading
+DB 초기화 완료: D:\gongcl_erp_v5\data\공간클리닉.db
+APScheduler 시작: 매월 말일 23:50에 스케줄 자동생성
+ * Restarting with stat
+  File "D:\gongcl_erp_v5\app.py", line 158
+    staff_payroll = [dict(r) for r in db.execute("""
+                    ^
+SyntaxError: '[' was never closed

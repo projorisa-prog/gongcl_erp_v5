@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">📤 제출 현황</h2>
+
+<div class="toolbar">
+    <form id="month-form" method="get" class="flex items-center gap-2">
+        <input type="month" name="month" value="{{ request.args.get('month', current_month) }}"
+               class="border border-gray-300 rounded px-2 py-1 text-sm"
+               onchange="changeMonthSubmit()">
+        <button type="submit" class="btn btn-outline btn-sm">검색</button>
+    </form>
+</div>
+
+<!-- 제출 현황 카드 -->
+<div class="grid grid-cols-3 gap-4 mb-6">
+    <div class="summary-card">
+        <div class="card-label">경비내역</div>
+        <div class="flex items-center justify-between mt-2">
+            <div>
+                <span class="text-2xl font-bold {{ 'text-green-600' if expense_submitted else 'text-yellow-600' }}">
+                    {{ expense_submitted }}/{{ expense_total }}건
+                </span>
+            </div>
+            <div class="w-24">
+                {% set pct = (expense_submitted / expense_total * 100) if expense_total > 0 else 0 %}
+                <div class="progress-bar">
+                    <div class="fill {{ 'green' if pct == 100 else 'yellow' }}" style="width: {{ pct }}%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="summary-card">
+        <div class="card-label">프리랜서 지급내역</div>
+        <div class="flex items-center justify-between mt-2">
+            <div>
+                <span class="text-2xl font-bold {{ 'text-green-600' if freelancer_submitted else 'text-yellow-600' }}">
+                    {{ freelancer_submitted }}/{{ freelancer_total }}건
+                </span>
+            </div>
+            <div class="w-24">
+                {% set pct2 = (freelancer_submitted / freelancer_total * 100) if freelancer_total > 0 else 0 %}
+                <div class="progress-bar">
+                    <div class="fill {{ 'green' if pct2 == 100 else 'yellow' }}" style="width: {{ pct2 }}%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="summary-card">
+        <div class="card-label">세금계산서</div>
+        <div class="flex items-center justify-between mt-2">
+            <div>
+                <span class="text-2xl font-bold {{ 'text-green-600' if tax_invoiced else 'text-yellow-600' }}">
+                    {{ tax_invoiced }}/{{ billing_total }}건
+                </span>
+            </div>
+            <div class="w-24">
+                {% set pct3 = (tax_invoiced / billing_total * 100) if billing_total > 0 else 0 %}
+                <div class="progress-bar">
+                    <div class="fill {{ 'green' if pct3 == 100 else 'yellow' }}" style="width: {{ pct3 }}%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 미제출 경고 목록 -->
+{% if unsubmitted_expenses or unsubmitted_freelancers %}
+<div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
+    <h3 class="text-sm font-bold text-yellow-800 mb-2">⚠️ 미제출 건</h3>
+    <ul class="text-sm text-yellow-700 space-y-1">
+        {% for e in unsubmitted_expenses %}
+        <li>경비: {{ e.expense_date }} - {{ e.description }} ({{ "{:,}".format(e.amount) }}원)</li>
+        {% endfor %}
+        {% for f in unsubmitted_freelancers %}
+        <li>프리랜서: {{ f.staff_name }} - 원천징수 {{ "{:,}".format(f.withholding_tax) }}원</li>
+        {% endfor %}
+    </ul>
+</div>
+{% else %}
+<div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
+    <p class="text-sm text-green-700">✅ 모든 제출이 완료되었습니다.</p>
+</div>
+{% endif %}
+{% endblock %}

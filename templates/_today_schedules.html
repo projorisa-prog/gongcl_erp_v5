@@ -1,0 +1,26 @@
+<!-- 오늘 일정 테이블 부분 (HTMX swap용) -->
+{% for s in today_schedules %}
+<tr>
+    <td class="text-xs">{{ s.date }}</td>
+    <td class="font-medium">{{ s.client_name or s.client_id }}</td>
+    <td>{{ s.staff_name or s.assigned_staff_id }}</td>
+    <td>
+        {% if s.attendance_status %}
+        <span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-xs">출근</span>
+        {% else %}
+        <span class="px-2 py-0.5 bg-gray-100 text-gray-500 rounded text-xs">대기</span>
+        {% endif %}
+    </td>
+    <td>
+        {% if not s.attendance_status %}
+        <button class="btn btn-success btn-sm"
+                hx-post="{{ url_for('quick_attendance', schedule_id=s.schedule_id) }}"
+                hx-target="closest tbody"
+                hx-swap="innerHTML">출근기록</button>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+{% if not today_schedules %}
+<tr><td colspan="5" class="text-center py-8 text-gray-400">오늘 일정이 없습니다</td></tr>
+{% endif %}

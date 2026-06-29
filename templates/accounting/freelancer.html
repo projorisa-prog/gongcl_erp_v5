@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">👤 프리랜서 지급내역</h2>
+
+<div class="toolbar">
+    <form id="month-form" method="get" class="flex items-center gap-2">
+        <input type="month" name="month" value="{{ request.args.get('month', current_month) }}"
+               class="border border-gray-300 rounded px-2 py-1 text-sm"
+               onchange="changeMonthSubmit()">
+        <button type="submit" class="btn btn-outline btn-sm">검색</button>
+    </form>
+    <div class="flex-1"></div>
+    <button class="btn btn-success btn-sm" onclick="generateFreelancer()">🔄 집계 실행</button>
+</div>
+
+<!-- 합계 -->
+{% if freelancers %}
+<div class="grid grid-cols-4 gap-4 mb-4">
+    <div class="summary-card">
+        <div class="card-label">대상 프리랜서</div>
+        <div class="card-value">{{ freelancers|length }}명</div>
+    </div>
+    <div class="summary-card">
+        <div class="card-label">총 지급액</div>
+        <div class="card-value">{{ "{:,}".format(total_gross) }}</div>
+    </div>
+    <div class="summary-card">
+        <div class="card-label">원천징수세액 (3.3%)</div>
+        <div class="card-value text-red-500">{{ "{:,}".format(total_withholding) }}</div>
+    </div>
+    <div class="summary-card">
+        <div class="card-label">실 지급액</div>
+        <div class="card-value text-blue-600">{{ "{:,}".format(total_net) }}</div>
+    </div>
+</div>
+{% endif %}
+
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>지급월</th>
+                <th>직원</th>
+                <th>주민등록번호</th>
+                <th>방문횟수</th>
+                <th>지급총액</th>
+                <th>원천징수(3.3%)</th>
+                <th>실지급액</th>
+                <th>이체일</th>
+                <th>제출</th>
+                <th>비고</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for f in freelancers %}
+            <tr>
+                <td class="text-xs text-gray-500">{{ f.acc_id }}</td>
+                <td>{{ f.pay_month }}</td>
+                <td class="font-medium">{{ f.staff_name }}</td>
+                <td class="text-xs">{{ f.resident_number_masked or '-' }}</td>
+                <td class="text-center">{{ f.visit_count }}</td>
+                <td class="text-right">{{ "{:,}".format(f.gross_amount) }}</td>
+                <td class="text-right text-red-500">{{ "{:,}".format(f.withholding_tax) }}</td>
+                <td class="text-right font-bold">{{ "{:,}".format(f.net_amount) }}</td>
+                <td class="text-xs">{{ f.pay_date or '-' }}</td>
+                <td>
+                    {% if f.is_submitted == 1 %}
+                    <span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-xs">완료</span>
+                    {% else %}
+                    <span class="px-2 py-0.5 bg-yellow-100 text-yellow-700 rounded text-xs">미제출</span>
+                    {% endif %}
+                </td>
+                <td class="text-xs">{{ f.memo or '-' }}</td>
+            </tr>
+            {% endfor %}
+            {% if not freelancers %}
+            <tr><td colspan="11" class="text-center py-8 text-gray-400">
+                데이터가 없습니다. [집계 실행] 버튼으로 Payroll 확정 데이터에서 자동 생성됩니다.
+            </td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+function generateFreelancer() {
+    const monthInput = document.querySelector('input[type="month"]');
+    if (!confirm(`${monthInput.value} 프리랜서 지급내역을 자동 집계하시겠습니까?`)) return;
+
+    fetch(`{{ url_for('freelancer_generate') }}?month=${monthInput.value}`, {
+        method: 'POST',
+    })
+    .then(r => r.json())
+    .then(data => {
+        alert(data.message);
+        location.reload();
+    });
+}
+</script>
+{% endblock %}

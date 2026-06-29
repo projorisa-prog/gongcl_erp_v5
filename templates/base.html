@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공간클리닉 ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body class="bg-gray-100 text-gray-900">
+    <div class="flex min-h-screen">
+        <!-- 좌측 사이드바 (20%) -->
+        <aside class="sidebar bg-gray-900">
+            <div class="p-4 border-b border-gray-800">
+                <h1 class="text-white font-bold text-lg">🏢 공간클리닉 ERP</h1>
+                <p class="text-gray-500 text-xs mt-1">Cleaning Management System</p>
+            </div>
+            <nav class="mt-2">
+                <!-- 대시보드 -->
+                <a href="{{ url_for('dashboard') }}" class="menu-item {{ 'active' if request.endpoint == 'dashboard' else '' }}">
+                    📊 대시보드
+                </a>
+
+                <!-- 영업관리 -->
+                <span class="menu-group">영업관리</span>
+                <a href="{{ url_for('clients') }}" class="menu-item submenu {{ 'active' if request.endpoint == 'clients' else '' }}">
+                    🏢 거래처 관리
+                </a>
+
+                <!-- 일정·출근관리 -->
+                <span class="menu-group">일정·출근관리</span>
+                <a href="{{ url_for('schedules') }}" class="menu-item submenu {{ 'active' if request.endpoint in ['schedules', 'schedule_generate'] else '' }}">
+                    📅 일정 관리
+                </a>
+                <a href="{{ url_for('attendance') }}" class="menu-item submenu {{ 'active' if request.endpoint == 'attendance' else '' }}">
+                    ✅ 출근 관리
+                </a>
+
+                <!-- 정산관리 -->
+                <span class="menu-group">정산관리</span>
+                <a href="{{ url_for('billing') }}" class="menu-item submenu {{ 'active' if request.endpoint in ['billing', 'billing_detail'] else '' }}">
+                    📋 청구 관리
+                </a>
+                <a href="{{ url_for('payroll') }}" class="menu-item submenu {{ 'active' if request.endpoint in ['payroll', 'payroll_detail'] else '' }}">
+                    💰 급여 관리
+                </a>
+
+                <!-- 경리관리 -->
+                <span class="menu-group">경리관리</span>
+                <a href="{{ url_for('expenses') }}" class="menu-item submenu {{ 'active' if request.endpoint == 'expenses' else '' }}">
+                    🧾 경비내역
+                </a>
+                <a href="{{ url_for('freelancer') }}" class="menu-item submenu {{ 'active' if request.endpoint == 'freelancer' else '' }}">
+                    👤 프리랜서 지급
+                </a>
+                <a href="{{ url_for('submission') }}" class="menu-item submenu {{ 'active' if request.endpoint == 'submission' else '' }}">
+                    📤 제출 현황
+                </a>
+
+                <!-- 마스터데이터 -->
+                <span class="menu-group">마스터데이터</span>
+                <a href="{{ url_for('staff') }}" class="menu-item submenu {{ 'active' if request.endpoint == 'staff' else '' }}">
+                    👥 직원 관리
+                </a>
+                <a href="{{ url_for('holidays') }}" class="menu-item submenu {{ 'active' if request.endpoint == 'holidays' else '' }}">
+                    🏖️ 휴일 관리
+                </a>
+                <a href="{{ url_for('contract_history_amount') }}" class="menu-item submenu {{ 'active' if request.endpoint in ['contract_history_amount', 'contract_history_schedule', 'contract_history_staff'] else '' }}">
+                    📝 계약 변경이력
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 우츠 콘텐츠 (80%) -->
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <!-- 모달 컨테이너 -->
+    <div id="modal-container"></div>
+</body>
+</html>

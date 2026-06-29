@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">📋 청구 상세 - {{ billing.client_name }}</h2>
+
+<div class="toolbar">
+    <span class="text-sm text-gray-600">청구월: {{ billing.bill_month }} | 거래처: {{ billing.client_name }}</span>
+    <div class="flex-1"></div>
+    <a href="{{ url_for('billing') }}" class="btn btn-outline btn-sm">← 목록</a>
+</div>
+
+<!-- 청구 헤더 정보 -->
+<div class="grid grid-cols-4 gap-4 mb-4">
+    <div class="summary-card">
+        <div class="card-label">기본 청구 금액</div>
+        <div class="card-value">{{ "{:,}".format(billing.base_amount) }}</div>
+    </div>
+    <div class="summary-card">
+        <div class="card-label">경비 합계</div>
+        <div class="card-value">{{ "{:,}".format(billing.expense_amount) }}</div>
+    </div>
+    <div class="summary-card">
+        <div class="card-label">부가세</div>
+        <div class="card-value">{{ "{:,}".format(billing.vat_amount) }}</div>
+    </div>
+    <div class="summary-card">
+        <div class="card-label">총 청구 금액</div>
+        <div class="card-value text-blue-600">{{ "{:,}".format(billing.total_amount) }}</div>
+    </div>
+</div>
+
+<!-- 청구 상세 테이블 -->
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>날짜</th>
+                <th>상태</th>
+                <th>청구단가</th>
+                <th>계약일수</th>
+                <th>방문일수</th>
+                <th>기본청구금액</th>
+                <th>경비</th>
+                <th>소계</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in details %}
+            <tr>
+                <td>{{ d.date or '-' }}</td>
+                <td>
+                    <span class="px-2 py-0.5 rounded text-xs font-medium
+                        {% if d.status == '출근' %}bg-green-100 text-green-700
+                        {% elif d.status == '휴무' %}bg-gray-100 text-gray-600
+                        {% else %}bg-orange-100 text-orange-700{% endif %}">
+                        {{ d.status or '-' }}
+                    </span>
+                </td>
+                <td class="text-right">{{ "{:,}".format(d.contract_amount) if d.contract_amount else '-' }}</td>
+                <td class="text-center">{{ d.scheduled_count or '-' }}</td>
+                <td class="text-center">{{ d.visit_count or '-' }}</td>
+                <td class="text-right">{{ "{:,}".format(d.base_amount) if d.base_amount else '-' }}</td>
+                <td class="text-right">{{ "{:,}".format(d.expense_amount) if d.expense_amount else '-' }}</td>
+                <td class="text-right font-bold">{{ "{:,}".format(d.subtotal) if d.subtotal else '-' }}</td>
+            </tr>
+            {% endfor %}
+            {% if not details %}
+            <tr><td colspan="8" class="text-center py-8 text-gray-400">상세 데이터가 없습니다 (미확정 상태)</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

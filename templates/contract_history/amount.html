@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">📝 금액 변경 이력</h2>
+
+<div class="toolbar">
+    <form method="get" class="flex items-center gap-2">
+        <select name="client_id" class="border border-gray-300 rounded px-2 py-1 text-sm">
+            <option value="">전체 거래처</option>
+            {% for c in client_list %}
+            <option value="{{ c.client_id }}" {% if request.args.get('client_id') == c.client_id|string %}selected{% endif %}>
+                {{ c.client_name }}
+            </option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-outline btn-sm">검색</button>
+    </form>
+    <div class="flex-1"></div>
+    <button class="btn btn-primary btn-sm" hx-get="{{ url_for('contract_history_amount_form') }}" hx-target="#modal-container">+ 이력 등록</button>
+</div>
+
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>이력ID</th>
+                <th>거래처</th>
+                <th>변경일</th>
+                <th>청구금액(변경후)</th>
+                <th>지급금액(변경후)</th>
+                <th>변경사유</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for h in histories %}
+            <tr>
+                <td class="text-xs text-gray-500">{{ h.history_id }}</td>
+                <td class="font-medium">{{ h.client_name or h.client_id }}</td>
+                <td>{{ h.change_date }}</td>
+                <td class="text-right font-medium">{{ "{:,}".format(h.contract_amount) if h.contract_amount else '-' }}</td>
+                <td class="text-right">{{ "{:,}".format(h.staff_pay_amount) if h.staff_pay_amount else '-' }}</td>
+                <td class="text-sm">{{ h.memo or '-' }}</td>
+            </tr>
+            {% endfor %}
+            {% if not histories %}
+            <tr><td colspan="6" class="text-center py-8 text-gray-400">이력이 없습니다</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+<!-- 탭 네비게이션 -->
+<div class="flex gap-2 mt-4">
+    <a href="{{ url_for('contract_history_amount') }}" class="btn btn-primary btn-sm">금액 변경</a>
+    <a href="{{ url_for('contract_history_schedule') }}" class="btn btn-outline btn-sm">요일·주기 변경</a>
+    <a href="{{ url_for('contract_history_staff') }}" class="btn btn-outline btn-sm">담당직원 변경</a>
+</div>
+{% endblock %}

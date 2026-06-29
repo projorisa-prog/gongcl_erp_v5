@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">✅ 출근 관리</h2>
+
+<div class="toolbar">
+    <form id="month-form" method="get" class="flex items-center gap-2">
+        <input type="date" name="start_date" value="{{ request.args.get('start_date', start_date) }}"
+               class="border border-gray-300 rounded px-2 py-1 text-sm">
+        <span class="text-sm text-gray-500">~</span>
+        <input type="date" name="end_date" value="{{ request.args.get('end_date', end_date) }}"
+               class="border border-gray-300 rounded px-2 py-1 text-sm">
+        <select name="staff_id" class="border border-gray-300 rounded px-2 py-1 text-sm">
+            <option value="">전체 직원</option>
+            {% for s in staff_list %}
+            <option value="{{ s.staff_id }}" {% if request.args.get('staff_id') == s.staff_id|string %}selected{% endif %}>
+                {{ s.staff_name }}
+            </option>
+            {% endfor %}
+        </select>
+        <select name="client_id" class="border border-gray-300 rounded px-2 py-1 text-sm">
+            <option value="">전체 거래처</option>
+            {% for c in client_list %}
+            <option value="{{ c.client_id }}" {% if request.args.get('client_id') == c.client_id|string %}selected{% endif %}>
+                {{ c.client_name }}
+            </option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-outline btn-sm">검색</button>
+    </form>
+    <div class="flex-1"></div>
+    <button class="btn btn-primary btn-sm" hx-get="{{ url_for('attendance_form') }}" hx-target="#modal-container">+ 추가</button>
+    <button class="btn btn-danger btn-sm" onclick="deleteSelected('{{ url_for('attendance_delete') }}')">선택 삭제</button>
+</div>
+
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th><input type="checkbox" onclick="toggleAllCheckboxes(this)"></th>
+                <th>ID</th>
+                <th>근무일</th>
+                <th>거래처</th>
+                <th>직원</th>
+                <th>상태</th>
+                <th>연동일정</th>
+                <th>관리</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in attendance %}
+            <tr>
+                <td><input type="checkbox" class="row-checkbox" value="{{ a.attendance_id }}"></td>
+                <td class="text-xs text-gray-500">{{ a.attendance_id }}</td>
+                <td>{{ a.date }}</td>
+                <td class="font-medium">{{ a.client_name or a.client_id }}</td>
+                <td>{{ a.staff_name or a.staff_id }}</td>
+                <td>
+                    <span class="px-2 py-0.5 rounded text-xs font-medium
+                        {% if a.status == '출근' %}bg-green-100 text-green-700
+                        {% elif a.status == '결근' %}bg-red-100 text-red-700
+                        {% elif a.status == '휴무' %}bg-gray-100 text-gray-600
+                        {% else %}bg-yellow-100 text-yellow-700{% endif %}">
+                        {{ a.status }}
+                    </span>
+                </td>
+                <td class="text-xs">{{ a.schedule_id or '-' }}</td>
+                <td>
+                    <button class="btn btn-outline btn-sm"
+                            hx-get="{{ url_for('attendance_form', attendance_id=a.attendance_id) }}"
+                            hx-target="#modal-container">수정</button>
+                </td>
+            </tr>
+            {% endfor %}
+            {% if not attendance %}
+            <tr><td colspan="8" class="text-center py-8 text-gray-400">데이터가 없습니다</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

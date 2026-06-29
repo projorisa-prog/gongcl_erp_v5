@@ -1,0 +1,10 @@
+<!-- 공통 모달 프래그먼트 (HTMX로 삽입) -->
+<div id="modal-overlay" class="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal-content {% if wide %}wide{% endif %}">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-lg font-bold text-gray-900">{{ title }}</h2>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 text-xl">&times;</button>
+        </div>
+        {% block modal_body %}{% endblock %}
+    </div>
+</div>

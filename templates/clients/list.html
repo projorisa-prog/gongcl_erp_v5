@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">🏢 거래처 관리</h2>
+
+<!-- 툴바 -->
+<div class="toolbar">
+    <form id="month-form" method="get" class="flex items-center gap-2">
+        <select name="client_type" class="border border-gray-300 rounded px-2 py-1 text-sm">
+            <option value="">전체 유형</option>
+            {% for ct in client_types %}
+            <option value="{{ ct }}" {% if request.args.get('client_type')==ct %}selected{% endif %}>
+                {{ ct }}
+            </option>
+            {% endfor %}
+        </select>
+        <input type="text" name="search" value="{{ request.args.get('search', '') }}" placeholder="거래처명 검색"
+            class="border border-gray-300 rounded px-2 py-1 text-sm w-48">
+        <button type="submit" class="btn btn-outline btn-sm">검색</button>
+    </form>
+    <div class="flex-1"></div>
+    <button class="btn btn-primary btn-sm" hx-get="{{ url_for('client_form') }}" hx-target="#modal-container">+
+        추가</button>
+    <button class="btn btn-danger btn-sm" onclick="deleteSelected('{{ url_for('clients_delete') }}')">선택 삭제</button>
+</div>
+
+<!-- 데이터 테이블 -->
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th><input type="checkbox" onclick="toggleAllCheckboxes(this)"></th>
+                <th>ID</th>
+                <th>유형</th>
+                <th>상호명</th>
+                <th>방문요일</th>
+                <th>주기</th>
+                <th>공휴일처리</th>
+                <th>계약유형</th>
+                <th>청구금액</th>
+                <th>지급금액</th>
+                <th>부담주체</th>
+                <th>계약시작</th>
+                <th>종료일</th>
+                <th>주소</th>
+                <th>입금예정일</th>
+                <th>관리</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in clients %}
+            <tr>
+                <td><input type="checkbox" class="row-checkbox" value="{{ c.client_id }}"></td>
+                <td class="text-xs text-gray-500">{{ c.client_id }}</td>
+                <td>{{ c.client_type or '' }}</td>
+                <td class="font-medium">{{ c.client_name }}</td>
+                <td class="text-xs">{{ c.days_of_week or '-' }}</td>
+                <td class="text-xs">{{ c.week_condition or '-' }}</td>
+                <td class="text-xs">{{ c.holiday_condition or '-' }}</td>
+                <td class="text-xs">{{ c.contract_type or '-' }}</td>
+                <td class="text-right">{{ c.contract_amount | int | comma if c.contract_amount else '-' }}</td>
+                <td class="text-right">{{ c.staff_pay_amount | int | comma if c.staff_pay_amount else '-' }}</td>
+                <td class="text-xs">{{ c.burden_type or '-' }}</td>
+                <td class="text-xs">{{ c.contract_start_date or '-' }}</td>
+                <td class="text-xs">{{ c.termination_date or '-' }}</td>
+                <td class="text-xs max-w-32 truncate">{{ c.address or '-' }}</td>
+                <td class="text-xs">{{ c.bill_date or '-' }}</td>
+                <td>
+                    <button class="btn btn-outline btn-sm" hx-get="{{ url_for('client_form', client_id=c.client_id) }}"
+                        hx-target="#modal-container">수정</button>
+                </td>
+            </tr>
+            {% endfor %}
+            {% if not clients %}
+            <tr>
+                <td colspan="16" class="text-center py-8 text-gray-400">데이터가 없습니다</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

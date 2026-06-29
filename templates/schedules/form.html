@@ -1,0 +1,46 @@
+{% extends "modal.html" %}
+{% block modal_body %}
+<form hx-post="{{ url_for('schedule_form', schedule_id=schedule.schedule_id if schedule else '') }}"
+      hx-target="#modal-container" class="space-y-4">
+
+    <input type="hidden" name="schedule_id" value="{{ schedule.schedule_id if schedule else '' }}">
+
+    <div class="grid grid-cols-2 gap-4">
+        <div class="form-group">
+            <label>방문 예정일 *</label>
+            <input type="date" name="date" value="{{ schedule.date if schedule else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label>거래처 *</label>
+            <select name="client_id" required>
+                <option value="">선택</option>
+                {% for c in client_list %}
+                <option value="{{ c.client_id }}" {% if schedule and schedule.client_id == c.client_id %}selected{% endif %}>
+                    {{ c.client_name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>담당 직원</label>
+            <select name="assigned_staff_id">
+                <option value="">선택</option>
+                {% for s in staff_list %}
+                <option value="{{ s.staff_id }}" {% if schedule and schedule.assigned_staff_id == s.staff_id %}selected{% endif %}>
+                    {{ s.staff_name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>비고</label>
+            <input type="text" name="memo" value="{{ schedule.memo if schedule else '' }}">
+        </div>
+    </div>
+
+    <div class="flex justify-end gap-2 pt-4 border-t">
+        <button type="button" class="btn btn-secondary" onclick="closeModal()">취소</button>
+        <button type="submit" class="btn btn-primary">저장</button>
+    </div>
+</form>
+{% endblock %}

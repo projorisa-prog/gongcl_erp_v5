@@ -1,0 +1,53 @@
+{% extends "modal.html" %}
+{% block modal_body %}
+<form hx-post="{{ url_for('staff_form', staff_id=staff.staff_id if staff else '') }}"
+      hx-target="#modal-container" class="space-y-4">
+
+    <input type="hidden" name="staff_id" value="{{ staff.staff_id if staff else '' }}">
+
+    <div class="grid grid-cols-2 gap-4">
+        <div class="form-group">
+            <label>직원명 *</label>
+            <input type="text" name="staff_name" value="{{ staff.staff_name if staff else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label>고용 형태</label>
+            <select name="employment_type">
+                <option value="직원" {% if staff and staff.employment_type == '직원' %}selected{% endif %}>직원</option>
+                <option value="프리랜서" {% if staff and staff.employment_type == '프리랜서' %}selected{% endif %}>프리랜서</option>
+                <option value="외주" {% if staff and staff.employment_type == '외주' %}selected{% endif %}>외주</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>주민등록번호 (프리랜서용)</label>
+            <input type="text" name="resident_number" value="{{ staff.resident_number if staff else '' }}"
+                   placeholder="000000-0000000" maxlength="14">
+        </div>
+        <div class="form-group">
+            <label>은행명</label>
+            <input type="text" name="bank_name" value="{{ staff.bank_name if staff else '' }}">
+        </div>
+        <div class="form-group">
+            <label>계좌번호</label>
+            <input type="text" name="account_number" value="{{ staff.account_number if staff else '' }}">
+        </div>
+        <div class="form-group">
+            <label>채용일</label>
+            <input type="date" name="hiring_date" value="{{ staff.hiring_date if staff else '' }}">
+        </div>
+        <div class="form-group">
+            <label>퇴사일 (공란=재직중)</label>
+            <input type="date" name="separation_date" value="{{ staff.separation_date if staff else '' }}">
+        </div>
+        <div class="form-group">
+            <label>월별 목표 지급 금액</label>
+            <input type="number" name="target_monthly_pay" value="{{ staff.target_monthly_pay if staff else 0 }}">
+        </div>
+    </div>
+
+    <div class="flex justify-end gap-2 pt-4 border-t">
+        <button type="button" class="btn btn-secondary" onclick="closeModal()">취소</button>
+        <button type="submit" class="btn btn-primary">저장</button>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "modal.html" %}
+{% block modal_body %}
+<form hx-post="{{ url_for('client_form', client_id=client.client_id if client else '') }}"
+      hx-target="#modal-container" class="space-y-4">
+
+    <input type="hidden" name="client_id" value="{{ client.client_id if client else '' }}">
+
+    <div class="grid grid-cols-2 gap-4">
+        <div class="form-group">
+            <label>유형</label>
+            <select name="client_type" required>
+                <option value="직영" {% if client and client.client_type == '직영' %}selected{% endif %}>직영</option>
+                <option value="하청" {% if client and client.client_type == '하청' %}selected{% endif %}>하청</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>상호명 *</label>
+            <input type="text" name="client_name" value="{{ client.client_name if client else '' }}" required>
+        </div>
+        <div class="form-group">
+            <label>방문 요일 (예: MON,WED,FRI)</label>
+            <input type="text" name="days_of_week" value="{{ client.days_of_week if client else '' }}"
+                   placeholder="MON,WED,FRI">
+        </div>
+        <div class="form-group">
+            <label>방문 주기</label>
+            <select name="week_condition">
+                <option value="">선택</option>
+                <option value="매주" {% if client and client.week_condition == '매주' %}selected{% endif %}>매주</option>
+                <option value="1·3주" {% if client and client.week_condition == '1·3주' %}selected{% endif %}>1·3주</option>
+                <option value="2·4주" {% if client and client.week_condition == '2·4주' %}selected{% endif %}>2·4주</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>공휴일 처리</label>
+            <select name="holiday_condition">
+                <option value="">선택</option>
+                <option value="대체" {% if client and client.holiday_condition == '대체' %}selected{% endif %}>대체</option>
+                <option value="근무" {% if client and client.holiday_condition == '근무' %}selected{% endif %}>근무</option>
+                <option value="휴무" {% if client and client.holiday_condition == '휴무' %}selected{% endif %}>휴무</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>계약 유형</label>
+            <select name="contract_type">
+                <option value="">선택</option>
+                <option value="고정형" {% if client and client.contract_type == '고정형' %}selected{% endif %}>고정형</option>
+                <option value="공제형" {% if client and client.contract_type == '공제형' %}selected{% endif %}>공제형</option>
+                <option value="단가형" {% if client and client.contract_type == '단가형' %}selected{% endif %}>단가형</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>기본 담당 직원</label>
+            <select name="default_staff_id">
+                <option value="">선택</option>
+                {% for s in staff_list %}
+                <option value="{{ s.staff_id }}" {% if client and client.default_staff_id == s.staff_id %}selected{% endif %}>
+                    {{ s.staff_name }} ({{ s.staff_id }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>거래처 청구 금액</label>
+            <input type="number" name="contract_amount" value="{{ client.contract_amount if client else '' }}">
+        </div>
+        <div class="form-group">
+            <label>직원 지급 금액</label>
+            <input type="number" name="staff_pay_amount" value="{{ client.staff_pay_amount if client else '' }}">
+        </div>
+        <div class="form-group">
+            <label>경비 부담 주체</label>
+            <select name="burden_type">
+                <option value="">선택</option>
+                <option value="거래처청구" {% if client and client.burden_type == '거래처청구' %}selected{% endif %}>거래처청구</option>
+                <option value="회사부담" {% if client and client.burden_type == '회사부담' %}selected{% endif %}>회사부담</option>
+                <option value="부가세포함" {% if client and client.burden_type == '부가세포함' %}selected{% endif %}>부가세포함</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>계약 시작일</label>
+            <input type="date" name="contract_start_date" value="{{ client.contract_start_date if client else '' }}">
+        </div>
+        <div class="form-group">
+            <label>계약 종료일 (공란=진행중)</label>
+            <input type="date" name="termination_date" value="{{ client.termination_date if client else '' }}">
+        </div>
+        <div class="form-group col-span-2">
+            <label>주소</label>
+            <input type="text" name="address" value="{{ client.address if client else '' }}">
+        </div>
+        <div class="form-group">
+            <label>입금 예정일 (예: 10, 25)</label>
+            <input type="text" name="bill_date" value="{{ client.bill_date if client else '' }}">
+        </div>
+    </div>
+
+    <div class="flex justify-end gap-2 pt-4 border-t">
+        <button type="button" class="btn btn-secondary" onclick="closeModal()">취소</button>
+        <button type="submit" class="btn btn-primary">저장</button>
+    </div>
+</form>
+{% endblock %}

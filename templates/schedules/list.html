@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">📅 일정 관리</h2>
+
+<div class="toolbar">
+    <form id="month-form" method="get" class="flex items-center gap-2">
+        <input type="month" name="month" value="{{ request.args.get('month', current_month) }}"
+               class="border border-gray-300 rounded px-2 py-1 text-sm"
+               onchange="changeMonthSubmit()">
+        <select name="client_id" class="border border-gray-300 rounded px-2 py-1 text-sm">
+            <option value="">전체 거래처</option>
+            {% for c in client_list %}
+            <option value="{{ c.client_id }}" {% if request.args.get('client_id') == c.client_id|string %}selected{% endif %}>
+                {{ c.client_name }}
+            </option>
+            {% endfor %}
+        </select>
+        <select name="staff_id" class="border border-gray-300 rounded px-2 py-1 text-sm">
+            <option value="">전체 직원</option>
+            {% for s in staff_list %}
+            <option value="{{ s.staff_id }}" {% if request.args.get('staff_id') == s.staff_id|string %}selected{% endif %}>
+                {{ s.staff_name }}
+            </option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-outline btn-sm">검색</button>
+    </form>
+    <div class="flex-1"></div>
+    <button class="btn btn-success btn-sm" onclick="generateSchedules()">
+        🔄 일정 자동생성
+    </button>
+    <button class="btn btn-primary btn-sm" hx-get="{{ url_for('schedule_form') }}" hx-target="#modal-container">+ 수동 추가</button>
+    <button class="btn btn-danger btn-sm" onclick="deleteSelected('{{ url_for('schedules_delete') }}')">선택 삭제</button>
+</div>
+
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th><input type="checkbox" onclick="toggleAllCheckboxes(this)"></th>
+                <th>일정ID</th>
+                <th>날짜</th>
+                <th>거래처</th>
+                <th>담당직원</th>
+                <th>비고</th>
+                <th>관리</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in schedules %}
+            <tr>
+                <td><input type="checkbox" class="row-checkbox" value="{{ s.schedule_id }}"></td>
+                <td class="text-xs text-gray-500">{{ s.schedule_id }}</td>
+                <td>{{ s.date }}</td>
+                <td class="font-medium">{{ s.client_name or s.client_id }}</td>
+                <td>{{ s.staff_name or s.assigned_staff_id }}</td>
+                <td class="text-xs">{{ s.memo or '-' }}</td>
+                <td>
+                    <button class="btn btn-outline btn-sm"
+                            hx-get="{{ url_for('schedule_form', schedule_id=s.schedule_id) }}"
+                            hx-target="#modal-container">수정</button>
+                </td>
+            </tr>
+            {% endfor %}
+            {% if not schedules %}
+            <tr><td colspan="7" class="text-center py-8 text-gray-400">
+                데이터가 없습니다. [일정 자동생성] 버튼을 눌러 스케줄을 생성하세요.
+            </td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+function generateSchedules() {
+    const monthInput = document.querySelector('input[type="month"]');
+    const [year, month] = monthInput.value.split('-');
+    if (!confirm(`${year}년 ${parseInt(month)}월 일정을 자동생성하시겠습니까?\n(기존 일정은 유지됩니다)`)) return;
+
+    fetch(`{{ url_for('schedule_generate') }}?year=${year}&month=${parseInt(month)}`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+    })
+    .then(r => r.json())
+    .then(data => {
+        alert(`${data.count}건의 일정이 생성되었습니다.`);
+        location.reload();
+    })
+    .catch(() => alert('생성에 실패했습니다.'));
+}
+</script>
+{% endblock %}

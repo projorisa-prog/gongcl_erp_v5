@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">💰 급여 상세 - {{ payroll.staff_name }}</h2>
+
+<div class="toolbar">
+    <span class="text-sm text-gray-600">정산월: {{ payroll.pay_month }} | 직원: {{ payroll.staff_name }}</span>
+    <div class="flex-1"></div>
+    {% if payroll.is_confirmed == 0 %}
+    <button class="btn btn-primary btn-sm"
+            hx-get="{{ url_for('payroll_adjust_form', payroll_id=payroll.payroll_id) }}"
+            hx-target="#modal-container">조정액 입력</button>
+    {% endif %}
+    <a href="{{ url_for('payroll') }}" class="btn btn-outline btn-sm">← 목록</a>
+</div>
+
+<!-- 급여 헤더 -->
+<div class="grid grid-cols-4 gap-4 mb-4">
+    <div class="summary-card">
+        <div class="card-label">시스템 계산 총액</div>
+        <div class="card-value">{{ "{:,}".format(payroll.calc_amount) }}</div>
+    </div>
+    <div class="summary-card">
+        <div class="card-label">수동 조정액</div>
+        <div class="card-value {% if payroll.adjust_amount and payroll.adjust_amount < 0 %}text-red-500{% endif %}">
+            {{ "{:,}".format(payroll.adjust_amount) }}
+        </div>
+    </div>
+    <div class="summary-card">
+        <div class="card-label">최종 지급액</div>
+        <div class="card-value text-blue-600">{{ "{:,}".format(payroll.final_amount) }}</div>
+    </div>
+    <div class="summary-card">
+        <div class="card-label">이체일</div>
+        <div class="card-value">{{ payroll.pay_date or '-' }}</div>
+    </div>
+</div>
+
+<!-- 급여 상세 테이블 -->
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>거래처</th>
+                <th>지급단가</th>
+                <th>계약일수</th>
+                <th>출근일수</th>
+                <th>기본지급액</th>
+                <th>경비합계</th>
+                <th>소계</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in details %}
+            <tr>
+                <td class="font-medium">{{ d.client_name or d.client_id }}</td>
+                <td class="text-right">{{ "{:,}".format(d.unit_pay_amount) if d.unit_pay_amount else '-' }}</td>
+                <td class="text-center">{{ d.scheduled_count or '-' }}</td>
+                <td class="text-center">{{ d.visit_count or '-' }}</td>
+                <td class="text-right">{{ "{:,}".format(d.base_pay) if d.base_pay else '-' }}</td>
+                <td class="text-right">{{ "{:,}".format(d.expense_amount) if d.expense_amount else '-' }}</td>
+                <td class="text-right font-bold">{{ "{:,}".format(d.subtotal) if d.subtotal else '-' }}</td>
+            </tr>
+            {% endfor %}
+            {% if not details %}
+            <tr><td colspan="7" class="text-center py-8 text-gray-400">상세 데이터가 없습니다 (미확정 상태)</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
